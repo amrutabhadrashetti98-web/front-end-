@@ -1,0 +1,30 @@
+.box{
+    background-color: blue;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+     padding: 2px 2px;
+
+}
+.logo{
+    color: azure;
+    height: 20px;
+width: 10px;
+
+}
+
+.content{
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+.login{
+    cursor: pointer;
+}
+.image{
+    
+    height: 50px;
+    width: 40px;
+    border-radius: 10px;
+    justify-content: space-between;
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+</head>
+<body>
+
+    
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Document</title>
+    <style>
+        .maindiv{
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: center;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="maindiv">
+        <h1>Todos Project</h1>
+        <div>
+        <input type="text" name="" id="uservalueid" placeholder="enter any task" >
+        <button onclick="status()">Add</button>
+        <ol  id="orderedlistid">
+          
+        </ol>
+        </div>
+    </div>
+
+    <script>
+        let orderedlist =document.getElementById("orderedlistid"); //ol tag
+        // console.log(orderedlist);
+        let userenteredvalue =document.getElementById("uservalueid"); //inputtag
+        // console.log(userenteredvalue);
+        let array=[]; //["rihan","Grape","Mango"]
+
+        function status(){
+
+            if(userenteredvalue.value ===""){
+                alert("Enter any task");
+            }else{
+                array.push(userenteredvalue.value);
+                userenteredvalue.value="";
+                // console.log(array);
+                orderedlist.innerHTML="";  //previous content remove purpose
+                render();
+
+
+                
+            }
+        }
+
+        function render(){
+             array.forEach((item,index)=>{
+                    let list = document.createElement("li");
+                    list.textContent=item
+                    orderedlist.appendChild(list)
+                    // console.log(list);
+                    let editbutton = document.createElement("button");
+                    editbutton.textContent="Edit";
+                    editbutton.onclick=function(){
+                        // alert("button clicked");
+                        let userupdatedValue = prompt("enter updtaed value",item);
+                        array[index]=userupdatedValue;
+                        orderedlist.innerHTML="";
+                        console.log(array); 
+                        render()
+                        
+                    }
+                    list.appendChild(editbutton); 
+
+                    let deletebutton = document.createElement("button");
+                    deletebutton.textContent="Delete";
+                    deletebutton.onclick=()=>{
+                        array.splice(index,1)
+                        orderedlist.innerHTML="";
+                        render()
+                    }
+                    list.appendChild(deletebutton)
+                 })
+        }
+    </script>
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ 
+
+</head>
+<body>
+   
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Document</title>
+    <style>
+        .maindiv{
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: center;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="maindiv">
+        <h1>Todos Project</h1>
+        <div>
+        <input type="text" name="" id="uservalueid" placeholder="enter any task" >
+        <button onclick="status()">Add</button>
+        <ol  id="orderedlistid">
+           
+        </ol>
+        </div>
+    </div>
+
+    <script>
+        let orderedlist =document.getElementById("orderedlistid");
+        // console.log(orderedlist);
+        let userenteredvalue =document.getElementById("uservalueid");
+        // console.log(userenteredvalue);
+        let array=[];
+
+        function status(){
+
+            if(userenteredvalue.value ===""){
+                alert("Enter any task");
+            }else{
+                array.push(userenteredvalue.value);
+                userenteredvalue.value="";
+                // console.log(array);
+                orderedlist.innerHTML="";
+                 array.forEach((item,index)=>{
+                    let list = document.createElement("li");
+                    list.textContent=item
+                    orderedlist.appendChild(list)
+                    // console.log(list);
+                 })
+
+
+                
+            }
+        }
+    </script>
+    
+</body>
+</html>
+
+</script>
+
+</body>
+</html>

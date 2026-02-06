@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+.image-container{
+    display: flex;
+    flex-direction: column;
+}
+.image-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    align-items: center;
+    background-color: rgb(22, 18, 18);
+}
+.bulb-style{
+    height: 200px;
+    width: 200px;
+}
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="image-container">
+        <img class="bulb-style"id="bulbid" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS58a9OehhttODN8BBCPJRjwUZ_UJtT5hFrKw&s" alt="bulb image">
+         <img class="bulb-style"id="catid" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmLOh-j21Et2borVdME96rwqLPpytd3WkcUQ&s" alt="cat image">
+<br>
+    <div>
+    <button onclick="bulbon()"style="background-color:green;color:white;padding:10px;border-radius:20px;">Bulb On</button>
+    <button onclick="bulbof()"style="background-color:red;color:white;padding:10px;border-radius:20px;">Bulb Off</button>
+    </div>
+    </div>
+    
+    <script>
+        let bulbimage=document.getElementById("bulbid");
+        console.log(bulbimage);
+        let catimage=document.getElementById("catid");
+        console.log(catimage);
+        function bulbon(){
+            console.log("bulbon");
+            bulbimage.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS58a9OehhttODN8BBCPJRjwUZ_UJtT5hFrKw&s";
+            catimage.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmLOh-j21Et2borVdME96rwqLPpytd3WkcUQ&s";
+    
+        }
+        function bulbof(){
+            console.log("bulboff");
+            bulbimage.src="data:image/jpeg;base64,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";
+            catimage.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIeZnpVLwb4HDtMOjQqeLfXYz6BEOdi59ekA&s";
+ 
+
+        }
+    </script>
+</body>
+</html>
